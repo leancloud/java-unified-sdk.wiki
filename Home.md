@@ -1,5 +1,3 @@
-Welcome to the java-sdk-all wiki!
-
 LeanCloud Java SDK 包含 [LeanCloud](https://leancloud.cn) 平台全部功能的客户端接口，适用于 Java 和 Android 两个平台。
 
 SDK 中所有 API 接口与 LeanCloud 云端交互严格遵循 LeanCloud REST API 规范，并且全部采用了 RxJava 风格来设计。
