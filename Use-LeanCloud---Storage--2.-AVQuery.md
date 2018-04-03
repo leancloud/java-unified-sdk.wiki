@@ -1,0 +1,1 @@
+AVQuery 是构建针对 AVObject 查询的基础类。
