@@ -7,8 +7,8 @@ LeanCloud Java SDK 主要包含以下几个 library，其层次结构以及平�
   - 内建账户系统（AVUser）
   - 查询（AVQuery）
   - 文件存储（AVFile）
-  - 社交关系（AVFriendship）
-  - 朋友圈（AVStatus）
+  - 社交关系（AVFriendship，当前版本暂不提供）
+  - 朋友圈（AVStatus，当前版本暂不提供）
   - 短信（AVSMS）
   - 等等
 - realtime-sdk：部分依赖 storage-core library，实现了 LiveQuery 以及实时通信功能，如：
@@ -19,17 +19,20 @@ LeanCloud Java SDK 主要包含以下几个 library，其层次结构以及平�
   - 等等
 
 ### Android 特有的包
-- android-storage：是 storage-core 在 Android 平台的定制化实现，接口与 storage-core 完全相同。
-- android-push：是 realtime-sdk 在 Android 平台的定制化实现，并且增加 Android 推送相关接口。
+- storage-android：是 storage-core 在 Android 平台的定制化实现，接口与 storage-core 完全相同。
+- push-android：是 realtime-sdk 在 Android 平台的定制化实现，并且增加 Android 推送相关接口。
 
-各个 library 的依赖关系如下：
-```
-android-push depends on:
-  |- android-storage
-  |   |- storage-core
-  |- realtime-sdk
-      |- storage-core
-```
+
+### 模块依赖关系
+Java SDK 一共包含如下几个模块：
+目录 | 模块名 | 适用平台 | 依赖关系
+---|---|---|---
+./core | storage-core，存储核心 library | java | 无，它是 LeanCloud 最核心的 library
+./realtime | realtime-sdk，LiveQuery 与实时通讯核心 library | java | storage-core
+./leanengine-sdk | leanengine-sdk，云引擎 library | java | storage-core
+./android-sdk/storage-sdk | storage-android，Android 存储 library | Android | storage-core
+./android-sdk/push-sdk | realtime-android，Android 推送、LiveQuery、实时通讯 library | Android | storage-android, realtime-core
+
 
 ## 获取 SDK
 获取 SDK 有多种方式，较为推荐的方式是通过包依赖管理工具下载最新版本。
@@ -41,23 +44,23 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>storage-core</artifactId>
-    <version>1.0.0</version>
+    <version>5.0.0</version>
 </dependency>
 ```
 
 and for Ivy:
 ```
-<dependency org="cn.leancloud" name="storage-core" rev="1.0.0" />
+<dependency org="cn.leancloud" name="storage-core" rev="5.0.0" />
 ```
 
 and for SBT:
 ```
-libraryDependencies += "cn.leancloud" %% "storage-core" % "1.0.0"
+libraryDependencies += "cn.leancloud" %% "storage-core" % "5.0.0"
 ```
 
 and for Gradle:
 ```
-compile 'cn.leancloud:android-storage:1.0.0'
+compile 'cn.leancloud:storage-android:5.0.0'
 ```
 
 ### 手动安装
@@ -74,14 +77,16 @@ $ mvn clean install
 To build Android SDK source, issue the following commands:
 ```
 $ cd java-sdk-all/
-$ cd androidsdkall/
+$ cd android-sdk/
 $ ./gradlew clean build
 ```
 
 ## 初始化
 假设已经设置好了 SDK 依赖关系，可以开始功能接入了，我们首先看一下如何进行 SDK 的初始化。
+
 ### 获取 appId 与 appKey
 首先进入 控制台 > 设置 > 应用 Key 来获取 App ID 以及 App Key。
+
 ### Java 平台初始化代码
 在程序执行之初，执行如下代码即可完成初始化：
 ```
@@ -89,6 +94,7 @@ AVOSCloud.initialize("{your_appId}}","{your_appKey}");
 ```
 
 将上述代码中的 App ID 以及 App Key 替换成从控制台复制粘贴的对应的数据即可。
+
 ### Android 平台初始化
 在 Application 类的 onCreate 函数中，加入如下代码：
 ```
