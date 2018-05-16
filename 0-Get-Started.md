@@ -163,3 +163,71 @@ SDK 的初始化方法默认使用中国华北节点，如需切换到 其他可
 //    REGION.NorthAmerica - 北美节点
 AVOSCloud.setRegion(AVOSCloud.REGION.NorthChina);
 ```
+
+## 同步/异步调用
+新版本 SDK 主要提供两类接口，接口签名对 Java 和 Android 平台的接口来说都是一样的，一般而言：
+1. `xxxInBackground`（例如 saveInBackground/findInBackground/deleteInBackground） 是异步接口，统一会返回 `Observable` 实例，后续需要调用 RxJava 的 subscribe/consumer 等方法来处理实际执行结果。
+2. `xxx` 是同步接口（`AVUser#logIn` 除外），会直接返回操作的结果（或者为空）。 
+
+> 注意：`xxxInBackground` 系列接口在 Java 平台会自动变为同步接口（即同样的函数在 Android 平台调用是异步的，但是在 Java 平台调用是同步的）。
+
+## Android SDK 老版本迁移
+如果你已经在使用我们老版本 Android SDK，要迁移到当前新版本，函数接口方面新版 SDK 尽可能沿用老版 SDK 的命名方式，所以要做的改动主要是**Callback 回调机制**的修改。
+例如老的方式保存一个 AVObject 的代码如下(Callback 方式)：
+```
+final AVObject todo = new AVObject("Todo");
+todo.put("title", "工程师周会");
+todo.put("content", "每周工程师会议，周一下午2点");
+todo.put("location", "会议室");// 只要添加这一行代码，服务端就会自动添加这个字段
+todo.saveInBackground(new SaveCallback() {
+  @Override
+  public void done(AVException e) {
+    if (e == null) {
+      // 存储成功
+      Log.d(TAG, todo.getObjectId());// 保存成功之后，objectId 会自动从服务端加载到本地
+    } else {
+      // 失败的话，请检查网络环境以及 SDK 配置是否正确
+    }
+  }
+});
+```
+
+而新版本 SDK 里 `AVObject#saveInBackground` 方法，返回的是一个 `Observable<? extends AVObject>` 实例，我们需要 subscribe 才能得到结果通知，新版本的实现方式如下：
+```
+final AVObject todo = new AVObject("Todo");
+todo.put("title", "工程师周会");
+todo.put("content", "每周工程师会议，周一下午2点");
+todo.put("location", "会议室");// 只要添加这一行代码，服务端就会自动添加这个字段
+todo.saveInBackground().subscribe(new Observer<AVObject>() {
+  public void onSubscribe(Disposable disposable) {
+  }
+  public void onNext(AVObject avObject) {
+    System.out.println("remove field finished.");
+  }
+  public void onError(Throwable throwable) {
+  }
+  public void onComplete() {
+  }
+});
+```
+
+这一个改动比较大，考虑到尽量降低迁移成本，我们准备了一个工具类 `cn.leancloud.convertor.ObserverBuilder`，这个类有一系列的 `buildSingleObserver` 方法，来帮我们由原来的 Callback 函数生成 `Observable` 实例，上面的例子按照这种方法可以变为：
+```
+final AVObject todo = new AVObject("Todo");
+todo.put("title", "工程师周会");
+todo.put("content", "每周工程师会议，周一下午2点");
+todo.put("location", "会议室");// 只要添加这一行代码，服务端就会自动添加这个字段
+todo.saveInBackground().subscribe(ObserverBuilder.buildSingleObserver(new SaveCallback() {
+  @Override
+  public void done(AVException e) {
+    if (e == null) {
+      // 存储成功
+      Log.d(TAG, todo.getObjectId());// 保存成功之后，objectId 会自动从服务端加载到本地
+    } else {
+      // 失败的话，请检查网络环境以及 SDK 配置是否正确
+    }
+  }
+}));
+``` 
+
+处理异步调用结果的两种方式，可供大家自由选择。
