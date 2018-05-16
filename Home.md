@@ -46,15 +46,5 @@ post.saveInBackground().map(new Function<AVObject, AVObject>() {
 ```
 
 ## 该如何使用新 SDK
-### 模块依赖关系
-Java SDK 一共包含如下几个模块：
-目录 | 模块名 | 适用平台 | 依赖关系
----|---|---|---
-./core | storage-core，存储核心 library | java | 无，它是 LeanCloud 最核心的 library
-./realtime | realtime-sdk，LiveQuery 与实时通讯核心 library | java | storage-core
-./leanengine-sdk | leanengine-sdk，云引擎 library | java | storage-core
-./android-sdk/storage-sdk | storage-android，Android 存储 library | Android | storage-core
-./android-sdk/push-sdk | realtime-android，Android 推送、LiveQuery、实时通讯 library | Android | storage-android, realtime-core
 
-### 如何使用
 请看下一章：[Get Started](https://github.com/leancloud/java-sdk-all/wiki/0-Get-Started)

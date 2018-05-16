@@ -25,6 +25,7 @@ LeanCloud Java SDK 主要包含以下几个 library，其层次结构以及平�
 
 ### 模块依赖关系
 Java SDK 一共包含如下几个模块：
+
 目录 | 模块名 | 适用平台 | 依赖关系
 ---|---|---|---
 ./core | storage-core，存储核心 library | java | 无，它是 LeanCloud 最核心的 library
