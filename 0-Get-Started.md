@@ -211,7 +211,7 @@ todo.saveInBackground().subscribe(new Observer<AVObject>() {
 });
 ```
 
-这一个改动比较大，考虑到尽量降低迁移成本，我们准备了一个工具类 `cn.leancloud.convertor.ObserverBuilder`，这个类有一系列的 `buildSingleObserver` 方法，来帮我们由原来的 Callback 函数生成 `Observable` 实例，上面的例子按照这种方法可以变为：
+这个改动比较大，考虑到尽量降低迁移成本，我们准备了一个工具类 `cn.leancloud.convertor.ObserverBuilder`，这个类有一系列的 `buildSingleObserver` 方法，来帮我们由原来的 Callback 函数生成 `Observable` 实例，上面的例子按照这种方法可以变为：
 ```
 final AVObject todo = new AVObject("Todo");
 todo.put("title", "工程师周会");
