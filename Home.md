@@ -24,9 +24,9 @@ SDK 中所有 API 接口与 LeanCloud 云端交互严格遵循 LeanCloud REST AP
 ```
 - 对于 Android 开发者来说，只需要依赖
 ```
-compile "cn.leancloud:android-storage:1.x.y"
+compile "cn.leancloud:storage-android:1.x.y"
 ```
-> `android-storage` 会自动依赖至 `storage-core`
+> `storage-android` 会自动依赖至 `storage-core`
 
 ### Reactive API
 老版本 SDK 所有的网络请求都是通过 Callback 方式实现的，在有多次前后依赖的请求时会导致代码嵌套层级过多，影响阅读，同时在 Java 开发环境下这种异步的方式也不友好。故而新版本 SDK 完全基于 RxJava 来构建，满足函数式编程要求，可以非常方便地支持这种扩展。

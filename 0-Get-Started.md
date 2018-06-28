@@ -11,7 +11,7 @@ LeanCloud Java SDK 主要包含以下几个 library，其层次结构以及平�
   - 朋友圈（AVStatus，当前版本暂不提供）
   - 短信（AVSMS）
   - 等等
-- realtime-sdk：部分依赖 storage-core library，实现了 LiveQuery 以及实时通信功能，如：
+- realtime-core：部分依赖 storage-core library，实现了 LiveQuery 以及实时通信功能，如：
   - LiveQuery
   - AVIMClient
   - AVIMConversation 以及多种场景对话
@@ -20,7 +20,7 @@ LeanCloud Java SDK 主要包含以下几个 library，其层次结构以及平�
 
 ### Android 特有的包
 - storage-android：是 storage-core 在 Android 平台的定制化实现，接口与 storage-core 完全相同。
-- push-android：是 realtime-sdk 在 Android 平台的定制化实现，并且增加 Android 推送相关接口。
+- realtime-android：是 realtime-core 在 Android 平台的定制化实现，并且增加 Android 推送相关接口。
 
 
 ### 模块依赖关系
@@ -29,8 +29,8 @@ Java SDK 一共包含如下几个模块：
 目录 | 模块名 | 适用平台 | 依赖关系
 ---|---|---|---
 ./core | storage-core，存储核心 library | java | 无，它是 LeanCloud 最核心的 library
-./realtime | realtime-sdk，LiveQuery 与实时通讯核心 library | java | storage-core
-./leanengine-sdk | leanengine-sdk，云引擎 library | java | storage-core
+./realtime | realtime-core，LiveQuery 与实时通讯核心 library | java | storage-core
+./leanengine-sdk | leanengine sdk，云引擎 library | java | storage-core
 ./android-sdk/storage-sdk | storage-android，Android 存储 library | Android | storage-core
 ./android-sdk/push-sdk | realtime-android，Android 推送、LiveQuery、实时通讯 library | Android | storage-android, realtime-core
 
@@ -231,3 +231,4 @@ todo.saveInBackground().subscribe(ObserverBuilder.buildSingleObserver(new SaveCa
 ``` 
 
 处理异步调用结果的两种方式，可供大家自由选择。
+> 另外，在新版 SDK 中我们统一将包名的 root 目录由 `com.avos.avoscloud` 改成了 `cn.leancloud`，也需要大家做一个全局替换。
