@@ -5,7 +5,7 @@ SDK 中所有 API 接口与 LeanCloud 云端交互严格遵循 LeanCloud REST AP
 ## 前提与背景知识
 了解如下背景知识，会帮助你更好地理解本 SDK：
 - [了解 LeanCloud REST API](https://leancloud.cn/docs/#REST-API)
-- [了解 RxJAva](https://github.com/ReactiveX/RxJava)
+- [了解 RxJava](https://github.com/ReactiveX/RxJava)
 - [了解 LeanCloud Android SDK（老版本）](https://leancloud.cn/docs/leanstorage_guide-android.html)
 
 ## 为什么我们要新推一个 SDK
