@@ -31,8 +31,8 @@ Java SDK 一共包含如下几个模块：
 ./core | storage-core，存储核心 library | java | 无，它是 LeanCloud 最核心的 library
 ./realtime | realtime-core，LiveQuery 与实时通讯核心 library | java | storage-core
 ./leanengine-sdk | leanengine sdk，云引擎 library | java | storage-core
-./android-sdk/storage-sdk | storage-android，Android 存储 library | Android | storage-core
-./android-sdk/push-sdk | realtime-android，Android 推送、LiveQuery、实时通讯 library | Android | storage-android, realtime-core
+./android-sdk/storage-android | storage-android，Android 存储 library | Android | storage-core
+./android-sdk/realtime-android | realtime-android，Android 推送、LiveQuery、实时通讯 library | Android | storage-android, realtime-core
 
 
 ## 获取 SDK
@@ -45,23 +45,23 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>storage-core</artifactId>
-    <version>5.0.0</version>
+    <version>5.0.0-SNAPSHOT</version>
 </dependency>
 ```
 
 and for Ivy:
 ```
-<dependency org="cn.leancloud" name="storage-core" rev="5.0.0" />
+<dependency org="cn.leancloud" name="storage-core" rev="5.0.0-SNAPSHOT" />
 ```
 
 and for SBT:
 ```
-libraryDependencies += "cn.leancloud" %% "storage-core" % "5.0.0"
+libraryDependencies += "cn.leancloud" %% "storage-core" % "5.0.0-SNAPSHOT"
 ```
 
 and for Gradle:
 ```
-compile 'cn.leancloud:storage-android:5.0.0'
+compile 'cn.leancloud:storage-android:5.0.0-SNAPSHOT'
 ```
 
 ### 手动安装
@@ -79,7 +79,7 @@ To build Android SDK source, issue the following commands:
 ```
 $ cd java-sdk-all/
 $ cd android-sdk/
-$ ./gradlew clean build
+$ gradle clean assemble
 ```
 
 ## 初始化
