@@ -18,9 +18,14 @@ LeanCloud Java SDK 主要包含以下几个 library，其层次结构以及平�
   - AVIMMessage 以及多种子类化的多媒体消息
   - 等等
 
+### 云引擎使用的包
+- leanengine：是 LeanCloud 云引擎项目需要依赖的包。
+
 ### Android 特有的包
 - storage-android：是 storage-core 在 Android 平台的定制化实现，接口与 storage-core 完全相同。
 - realtime-android：是 realtime-core 在 Android 平台的定制化实现，并且增加 Android 推送相关接口。
+- mixpush-android：是 LeanCloud 混合推送的 library，支持华为、小米、魅族的官方推送。
+- leancloud-fcm：是 Firebase Cloud Messaging 的封装 library，供美国节点的 app 使用推送服务。
 
 
 ### 模块依赖关系
@@ -33,14 +38,19 @@ Java SDK 一共包含如下几个模块：
 ./leanengine-sdk | leanengine sdk，云引擎 library | java | storage-core
 ./android-sdk/storage-android | storage-android，Android 存储 library | Android | storage-core
 ./android-sdk/realtime-android | realtime-android，Android 推送、LiveQuery、实时通讯 library | Android | storage-android, realtime-core
-
+./android-sdk/mixpush-android | Android 混合推送 library | Android | realtime-android
+./android-sdk/leancloud-fcm | Firebase Cloud Messaging library | Android | realtime-android
 
 ## 获取 SDK
 获取 SDK 有多种方式，较为推荐的方式是通过包依赖管理工具下载最新版本。
 
 ### 包依赖管理工具安装
+上述 SDK 已经发布到了 [LeanCloud maven 仓库](http://mvn.leancloud.cn/nexus/content/repositories/public)，当前最新版本为 `5.0.0-SNAPSHOT`，开发者可以从线上直接获取。
+
+#### 使用存储功能
 
 Example for Maven：
+
 ```
 <dependency>
     <groupId>cn.leancoud</groupId>
@@ -61,8 +71,59 @@ libraryDependencies += "cn.leancloud" %% "storage-core" % "5.0.0-SNAPSHOT"
 
 and for Gradle:
 ```
-compile 'cn.leancloud:storage-android:5.0.0-SNAPSHOT'
+implementation('cn.leancloud:storage-android:5.0.0-SNAPSHOT')
+implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
+implementation 'com.alibaba:fastjson:1.1.68.android'
 ```
+
+#### 使用即时通讯 / 推送服务
+Example for Maven：
+
+```
+<dependency>
+    <groupId>cn.leancoud</groupId>
+    <artifactId>realtime-core</artifactId>
+    <version>5.0.0-SNAPSHOT</version>
+</dependency>
+```
+
+and for Ivy:
+```
+<dependency org="cn.leancloud" name="realtime-core" rev="5.0.0-SNAPSHOT" />
+```
+
+and for SBT:
+```
+libraryDependencies += "cn.leancloud" %% "realtime-core" % "5.0.0-SNAPSHOT"
+```
+
+and for Gradle:
+```
+implementation('cn.leancloud:realtime-android:5.0.0-SNAPSHOT')
+implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
+implementation 'com.alibaba:fastjson:1.1.68.android'
+```
+
+#### 使用混合推送服务
+
+Example for Gradle：
+```
+implementation('cn.leancloud:mixpush-android:5.0.0-SNAPSHOT')
+implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
+implementation 'com.alibaba:fastjson:1.1.68.android'
+```
+
+#### 云引擎项目
+Example for Maven：
+
+```
+<dependency>
+    <groupId>cn.leancoud</groupId>
+    <artifactId>leanengine</artifactId>
+    <version>5.0.0-SNAPSHOT</version>
+</dependency>
+```
+
 
 ### 手动安装
 
@@ -91,10 +152,31 @@ $ gradle clean assemble
 ### Java 平台初始化代码
 在程序执行之初，执行如下代码即可完成初始化：
 ```
-AVOSCloud.initialize("{your_appId}}","{your_appKey}");
+AVOSCloud.initialize("{your_appId}","{your_appKey}");
 ```
 
 将上述代码中的 App ID 以及 App Key 替换成从控制台复制粘贴的对应的数据即可。
+
+### 云引擎项目初始化
+在 `ServletContextListener` 子类的 `contextInitialized` 方法中，按照如下流程进行初始化：
+```
+@Override
+public void contextInitialized(ServletContextEvent arg0) {
+  // 注册子类化
+  AVObject.registerSubclass(Todo.class);
+
+  // 可选步骤，设置访问云引擎实例的开发版标志
+  if ("development".equals(appEnv) && "true".equals(haveStaging) || "stage".equals(appEnv)) {
+    AVCloud.setProductionMode(false);
+  }
+  // 初始化AVOSCloud，请保证在整个项目中间只初始化一次
+  LeanEngine.initialize(”{your_appId}“, ”{your_appKey}“, ”{your_appMasterKey}“);
+  // 在请求签名中使用masterKey以激活云代码的最高权限
+  JavaRequestSignImplementation.instance().setUseMasterKey(true);
+  // 向云引擎注册云函数
+  LeanEngine.register(Cloud.class);
+}
+```
 
 ### Android 平台初始化
 在 Application 类的 onCreate 函数中，加入如下代码：
@@ -173,7 +255,10 @@ AVOSCloud.setRegion(AVOSCloud.REGION.NorthChina);
 
 ## Android SDK 老版本迁移
 如果你已经在使用我们老版本 Android SDK，要迁移到当前新版本，函数接口方面新版 SDK 尽可能沿用老版 SDK 的命名方式，所以要做的改动主要是**Callback 回调机制**的修改。
+
+### Observable 接口
 例如老的方式保存一个 AVObject 的代码如下(Callback 方式)：
+
 ```
 final AVObject todo = new AVObject("Todo");
 todo.put("title", "工程师周会");
@@ -193,6 +278,7 @@ todo.saveInBackground(new SaveCallback() {
 ```
 
 而新版本 SDK 里 `AVObject#saveInBackground` 方法，返回的是一个 `Observable<? extends AVObject>` 实例，我们需要 subscribe 才能得到结果通知，新版本的实现方式如下：
+
 ```
 final AVObject todo = new AVObject("Todo");
 todo.put("title", "工程师周会");
@@ -211,7 +297,9 @@ todo.saveInBackground().subscribe(new Observer<AVObject>() {
 });
 ```
 
-这个改动比较大，考虑到尽量降低迁移成本，我们准备了一个工具类 `cn.leancloud.convertor.ObserverBuilder`，这个类有一系列的 `buildSingleObserver` 方法，来帮我们由原来的 Callback 函数生成 `Observable` 实例，上面的例子按照这种方法可以变为：
+### ObserverBuilder 工具类
+这个改动比较大，考虑到尽量降低迁移成本，我们准备了一个工具类 **`cn.leancloud.convertor.ObserverBuilder`**，该类有一系列的 `buildSingleObserver` 方法，来帮我们由原来的 Callback 回调函数生成 `Observable` 实例，上面的例子按照这种方法可以变为：
+
 ```
 final AVObject todo = new AVObject("Todo");
 todo.put("title", "工程师周会");
