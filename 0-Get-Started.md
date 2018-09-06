@@ -11,7 +11,7 @@ LeanCloud Java SDK 主要包含以下几个 library，其层次结构以及平�
   - 朋友圈（AVStatus，当前版本暂不提供）
   - 短信（AVSMS）
   - 等等
-- realtime-core：部分依赖 storage-core library，实现了 LiveQuery 以及实时通信功能，如：
+- realtime-core：部分依赖 storage-core library，实现了 LiveQuery 以及即时通讯功能，如：
   - LiveQuery
   - AVIMClient
   - AVIMConversation 以及多种场景对话
@@ -37,7 +37,7 @@ Java SDK 一共包含如下几个模块：
 ./realtime | realtime-core，LiveQuery 与实时通讯核心 library | java | storage-core
 ./leanengine-sdk | leanengine sdk，云引擎 library | java | storage-core
 ./android-sdk/storage-android | storage-android，Android 存储 library | Android | storage-core
-./android-sdk/realtime-android | realtime-android，Android 推送、LiveQuery、实时通讯 library | Android | storage-android, realtime-core
+./android-sdk/realtime-android | realtime-android，Android 推送、LiveQuery、即时通讯 library | Android | storage-android, realtime-core
 ./android-sdk/mixpush-android | Android 混合推送 library | Android | realtime-android
 ./android-sdk/leancloud-fcm | Firebase Cloud Messaging library | Android | realtime-android
 
