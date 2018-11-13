@@ -19,12 +19,12 @@ SDK 中所有 API 接口与 LeanCloud 云端交互严格遵循 LeanCloud REST AP
     <dependency>
       <groupId>cn.leancloud</groupId>
       <artifactId>storage-core</artifactId>
-      <version>5.0.0-SNAPSHOT</version>
+      <version>5.0.0</version>
     </dependency>
 ```
 - 对于 Android 开发者来说，只需要依赖
 ```
-compile "cn.leancloud:storage-android:5.0.0-SNAPSHOT"
+compile "cn.leancloud:storage-android:5.0.0"
 ```
 > `storage-android` 会自动依赖至 `storage-core`
 

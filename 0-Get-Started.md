@@ -19,7 +19,7 @@ LeanCloud Java SDK 主要包含以下几个 library，其层次结构以及平�
   - 等等
 
 ### 云引擎使用的包
-- leanengine：是 LeanCloud 云引擎项目需要依赖的包。
+- engine-core：是 LeanCloud 云引擎项目需要依赖的包。
 
 ### Android 特有的包
 - storage-android：是 storage-core 在 Android 平台的定制化实现，接口与 storage-core 完全相同。
@@ -35,7 +35,7 @@ Java SDK 一共包含如下几个模块：
 ---|---|---|---
 ./core | storage-core，存储核心 library | java | 无，它是 LeanCloud 最核心的 library
 ./realtime | realtime-core，LiveQuery 与实时通讯核心 library | java | storage-core
-./leanengine-sdk | engine-core，云引擎 library | java | storage-core
+./leanengine | engine-core，云引擎 library | java | storage-core
 ./android-sdk/storage-android | storage-android，Android 存储 library | Android | storage-core
 ./android-sdk/realtime-android | realtime-android，Android 推送、LiveQuery、即时通讯 library | Android | storage-android, realtime-core
 ./android-sdk/mixpush-android | Android 混合推送 library | Android | realtime-android
@@ -45,9 +45,10 @@ Java SDK 一共包含如下几个模块：
 获取 SDK 有多种方式，较为推荐的方式是通过包依赖管理工具下载最新版本。
 
 ### 包依赖管理工具安装
-纯 Java 环境下运行的库（`storage-core`, `realtime-core`, `engine-core`）已经发布到 [maven central repo](https://search.maven.org/search?q=cn.leancloud)，当前最新版本为 `5.0.0`。
+- 纯 Java 环境下运行的库（`storage-core`, `realtime-core`, `engine-core`）已经发布到 [maven central repo](https://search.maven.org/search?q=cn.leancloud)，当前最新版本为 `5.0.0`。
+- Android 平台使用的库（`storage-android`, `realtime-android`, `mixpush-android`, `leancloud-fcm`）已经发布到了 [LeanCloud maven 仓库](http://mvn.leancloud.cn/nexus/content/repositories/public)，当前最新版本为 `5.0.0`。
 
-Android 平台使用的库（`storage-android`, `realtime-android`, `mixpush-android`, `leancloud-fcm`）已经发布到了 [LeanCloud maven 仓库](http://mvn.leancloud.cn/nexus/content/repositories/public)，当前最新版本为 `5.0.0`，开发者可以从线上直接获取。
+开发者可以从线上直接获取。
 
 #### 使用存储功能
 
