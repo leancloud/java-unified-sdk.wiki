@@ -35,7 +35,7 @@ Java SDK 一共包含如下几个模块：
 ---|---|---|---
 ./core | storage-core，存储核心 library | java | 无，它是 LeanCloud 最核心的 library
 ./realtime | realtime-core，LiveQuery 与实时通讯核心 library | java | storage-core
-./leanengine-sdk | leanengine sdk，云引擎 library | java | storage-core
+./leanengine-sdk | engine-core，云引擎 library | java | storage-core
 ./android-sdk/storage-android | storage-android，Android 存储 library | Android | storage-core
 ./android-sdk/realtime-android | realtime-android，Android 推送、LiveQuery、即时通讯 library | Android | storage-android, realtime-core
 ./android-sdk/mixpush-android | Android 混合推送 library | Android | realtime-android
@@ -45,7 +45,9 @@ Java SDK 一共包含如下几个模块：
 获取 SDK 有多种方式，较为推荐的方式是通过包依赖管理工具下载最新版本。
 
 ### 包依赖管理工具安装
-上述 SDK 已经发布到了 [LeanCloud maven 仓库](http://mvn.leancloud.cn/nexus/content/repositories/public)，当前最新版本为 `5.0.0-SNAPSHOT`，开发者可以从线上直接获取。
+纯 Java 环境下运行的库（`storage-core`, `realtime-core`, `engine-core`）已经发布到 [maven central repo](https://search.maven.org/search?q=cn.leancloud)，当前最新版本为 `5.0.0`。
+
+Android 平台使用的库（`storage-android`, `realtime-android`, `mixpush-android`, `leancloud-fcm`）已经发布到了 [LeanCloud maven 仓库](http://mvn.leancloud.cn/nexus/content/repositories/public)，当前最新版本为 `5.0.0`，开发者可以从线上直接获取。
 
 #### 使用存储功能
 
@@ -55,23 +57,23 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>storage-core</artifactId>
-    <version>5.0.0-SNAPSHOT</version>
+    <version>5.0.0</version>
 </dependency>
 ```
 
 and for Ivy:
 ```
-<dependency org="cn.leancloud" name="storage-core" rev="5.0.0-SNAPSHOT" />
+<dependency org="cn.leancloud" name="storage-core" rev="5.0.0" />
 ```
 
 and for SBT:
 ```
-libraryDependencies += "cn.leancloud" %% "storage-core" % "5.0.0-SNAPSHOT"
+libraryDependencies += "cn.leancloud" %% "storage-core" % "5.0.0"
 ```
 
 and for Gradle:
 ```
-implementation('cn.leancloud:storage-android:5.0.0-SNAPSHOT')
+implementation('cn.leancloud:storage-android:5.0.0')
 implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
 implementation 'com.alibaba:fastjson:1.1.68.android'
 ```
@@ -83,23 +85,23 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>realtime-core</artifactId>
-    <version>5.0.0-SNAPSHOT</version>
+    <version>5.0.0</version>
 </dependency>
 ```
 
 and for Ivy:
 ```
-<dependency org="cn.leancloud" name="realtime-core" rev="5.0.0-SNAPSHOT" />
+<dependency org="cn.leancloud" name="realtime-core" rev="5.0.0" />
 ```
 
 and for SBT:
 ```
-libraryDependencies += "cn.leancloud" %% "realtime-core" % "5.0.0-SNAPSHOT"
+libraryDependencies += "cn.leancloud" %% "realtime-core" % "5.0.0"
 ```
 
 and for Gradle:
 ```
-implementation('cn.leancloud:realtime-android:5.0.0-SNAPSHOT')
+implementation('cn.leancloud:realtime-android:5.0.0')
 implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
 implementation 'com.alibaba:fastjson:1.1.68.android'
 ```
@@ -108,7 +110,7 @@ implementation 'com.alibaba:fastjson:1.1.68.android'
 
 Example for Gradle：
 ```
-implementation('cn.leancloud:mixpush-android:5.0.0-SNAPSHOT')
+implementation('cn.leancloud:mixpush-android:5.0.0')
 implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
 implementation 'com.alibaba:fastjson:1.1.68.android'
 ```
@@ -119,8 +121,8 @@ Example for Maven：
 ```
 <dependency>
     <groupId>cn.leancoud</groupId>
-    <artifactId>leanengine</artifactId>
-    <version>5.0.0-SNAPSHOT</version>
+    <artifactId>engine-core</artifactId>
+    <version>5.0.0</version>
 </dependency>
 ```
 
