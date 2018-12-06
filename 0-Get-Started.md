@@ -46,7 +46,7 @@ Java SDK 一共包含如下几个模块：
 
 ### 包依赖管理工具安装
 - 纯 Java 环境下运行的库（`storage-core`, `realtime-core`, `engine-core`）已经发布到 [maven central repo](https://search.maven.org/search?q=cn.leancloud)，当前最新版本为 `5.0.0`。
-- Android 平台使用的库（`storage-android`, `realtime-android`, `mixpush-android`, `leancloud-fcm`）已经发布到了 [LeanCloud maven 仓库](http://mvn.leancloud.cn/nexus/content/repositories/public)，当前最新版本为 `5.0.0`。
+- Android 平台使用的库（`storage-android`, `realtime-android`, `mixpush-android`, `leancloud-fcm`）也已经发布到 [maven central repo](https://search.maven.org/search?q=cn.leancloud)，当前最新版本为 `5.0.0`。
 
 开发者可以从线上直接获取。
 
@@ -58,25 +58,25 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>storage-core</artifactId>
-    <version>5.0.0</version>
+    <version>5.0.2</version>
 </dependency>
 ```
 
 and for Ivy:
 ```
-<dependency org="cn.leancloud" name="storage-core" rev="5.0.0" />
+<dependency org="cn.leancloud" name="storage-core" rev="5.0.2" />
 ```
 
 and for SBT:
 ```
-libraryDependencies += "cn.leancloud" %% "storage-core" % "5.0.0"
+libraryDependencies += "cn.leancloud" %% "storage-core" % "5.0.2"
 ```
 
 and for Gradle:
 ```
-implementation('cn.leancloud:storage-android:5.0.0')
+implementation('cn.leancloud:storage-android:5.0.1')
 implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
-implementation 'com.alibaba:fastjson:1.1.68.android'
+implementation 'com.alibaba:fastjson:1.1.70.android'
 ```
 
 #### 使用即时通讯 / 推送服务
@@ -86,34 +86,34 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>realtime-core</artifactId>
-    <version>5.0.0</version>
+    <version>5.0.2</version>
 </dependency>
 ```
 
 and for Ivy:
 ```
-<dependency org="cn.leancloud" name="realtime-core" rev="5.0.0" />
+<dependency org="cn.leancloud" name="realtime-core" rev="5.0.2" />
 ```
 
 and for SBT:
 ```
-libraryDependencies += "cn.leancloud" %% "realtime-core" % "5.0.0"
+libraryDependencies += "cn.leancloud" %% "realtime-core" % "5.0.2"
 ```
 
 and for Gradle:
 ```
-implementation('cn.leancloud:realtime-android:5.0.0')
+implementation('cn.leancloud:realtime-android:5.0.2')
 implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
-implementation 'com.alibaba:fastjson:1.1.68.android'
+implementation 'com.alibaba:fastjson:1.1.70.android'
 ```
 
 #### 使用混合推送服务
 
 Example for Gradle：
 ```
-implementation('cn.leancloud:mixpush-android:5.0.0')
+implementation('cn.leancloud:mixpush-android:5.0.1')
 implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
-implementation 'com.alibaba:fastjson:1.1.68.android'
+implementation 'com.alibaba:fastjson:1.1.70.android'
 ```
 
 #### 云引擎项目
@@ -123,7 +123,7 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>engine-core</artifactId>
-    <version>5.0.0</version>
+    <version>5.0.2</version>
 </dependency>
 ```
 
