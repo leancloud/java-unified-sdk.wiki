@@ -24,7 +24,9 @@ SDK 中所有 API 接口与 LeanCloud 云端交互严格遵循 LeanCloud REST AP
 ```
 - 对于 Android 开发者来说，只需要依赖
 ```
-compile "cn.leancloud:storage-android:5.0.2"
+    implementation "cn.leancloud:storage-android:5.0.2"
+    implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
+    implementation 'com.alibaba:fastjson:1.1.70.android'
 ```
 > `storage-android` 会自动依赖至 `storage-core`
 

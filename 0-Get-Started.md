@@ -159,7 +159,7 @@ $ gradle clean assemble
 
 ### Java 平台初始化代码
 在程序执行之初，执行如下代码即可完成初始化：
-```
+``` java
 AVOSCloud.initialize("{your_appId}","{your_appKey}");
 ```
 
@@ -167,7 +167,7 @@ AVOSCloud.initialize("{your_appId}","{your_appKey}");
 
 ### 云引擎项目初始化
 在 `ServletContextListener` 子类的 `contextInitialized` 方法中，按照如下流程进行初始化：
-```
+``` java
 @Override
 public void contextInitialized(ServletContextEvent arg0) {
   // 注册子类化
@@ -188,7 +188,7 @@ public void contextInitialized(ServletContextEvent arg0) {
 
 ### Android 平台初始化
 在 Application 类的 onCreate 函数中，加入如下代码：
-```
+``` java
 import cn.leancloud.AVOSCloud;
 
 public class MyLeanCloudApp extends Application {
