@@ -58,26 +58,28 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>storage-core</artifactId>
-    <version>5.0.2</version>
+    <version>5.0.3</version>
 </dependency>
 ```
 
 and for Ivy:
 ```
-<dependency org="cn.leancloud" name="storage-core" rev="5.0.2" />
+<dependency org="cn.leancloud" name="storage-core" rev="5.0.3" />
 ```
 
 and for SBT:
 ```
-libraryDependencies += "cn.leancloud" %% "storage-core" % "5.0.2"
+libraryDependencies += "cn.leancloud" %% "storage-core" % "5.0.3"
 ```
 
 and for Gradle:
 ```
-implementation('cn.leancloud:storage-android:5.0.1')
+implementation('cn.leancloud:storage-android:5.0.2')
 implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
 implementation 'com.alibaba:fastjson:1.1.70.android'
 ```
+
+> 请注意：storage-android 的版本号为 5.0.2
 
 #### 使用即时通讯 / 推送服务
 Example for Maven：
@@ -86,32 +88,35 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>realtime-core</artifactId>
-    <version>5.0.2</version>
+    <version>5.0.3</version>
 </dependency>
 ```
 
 and for Ivy:
 ```
-<dependency org="cn.leancloud" name="realtime-core" rev="5.0.2" />
+<dependency org="cn.leancloud" name="realtime-core" rev="5.0.3" />
 ```
 
 and for SBT:
 ```
-libraryDependencies += "cn.leancloud" %% "realtime-core" % "5.0.2"
+libraryDependencies += "cn.leancloud" %% "realtime-core" % "5.0.3"
 ```
 
 and for Gradle:
 ```
-implementation('cn.leancloud:realtime-android:5.0.2')
-implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
-implementation 'com.alibaba:fastjson:1.1.70.android'
+    implementation('cn.leancloud:realtime-android:5.0.2') {
+        exclude group: 'com.alibaba', module: 'fastjson'
+        exclude group: 'org.ligboy.retrofit2', module: 'converter-fastjson'
+    }
+    implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
+    implementation 'com.alibaba:fastjson:1.1.70.android'
 ```
 
 #### 使用混合推送服务
 
 Example for Gradle：
 ```
-implementation('cn.leancloud:mixpush-android:5.0.1')
+implementation('cn.leancloud:mixpush-android:5.0.2')
 implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
 implementation 'com.alibaba:fastjson:1.1.70.android'
 ```
@@ -123,7 +128,7 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>engine-core</artifactId>
-    <version>5.0.2</version>
+    <version>5.0.3</version>
 </dependency>
 ```
 
@@ -184,6 +189,8 @@ public void contextInitialized(ServletContextEvent arg0) {
 ### Android 平台初始化
 在 Application 类的 onCreate 函数中，加入如下代码：
 ```
+import cn.leancloud.AVOSCloud;
+
 public class MyLeanCloudApp extends Application {
 
     @Override
@@ -191,6 +198,7 @@ public class MyLeanCloudApp extends Application {
         super.onCreate();
 
         // 初始化参数依次为 this, AppId, AppKey
+        // 注意这里千万不要调用 cn.leancloud.core.AVOSCloud 的 initialize 方法，否则会出现 NetworkOnMainThread 等错误。
         AVOSCloud.initialize(this,"{your_appId}}","{your_appKey}");
     }
 }
