@@ -246,14 +246,14 @@ public class MyLeanCloudApp extends Application {
 
 ## 开启调试日志
 在应用开发阶段，你可以选择开启 SDK 的调试日志（debug log）来方便追踪问题。调试日志开启后，SDK 会把网络请求、错误消息等信息输出到 IDE 的日志窗口，或是浏览器 Console 或是 LeanCloud 控制台的 云引擎日志 中。
-```
+``` java
 // 在 AVOSCloud.initialize 之前调用
 AVOSCloud.setLogLevel(AVLogger.Level.DEBUG);// or AVOSCloud.setLogLevel(AVLogger.Level.VERBOSE);
 ```
 
 ## 指定服务节点
 SDK 的初始化方法默认使用中国华北节点，如需切换到 其他可用节点，请参考如下用法：
-```
+``` java
 // 在 AVOSCloud.initialize 之前调用
 // 可选的节点有：
 //    REGION.NorthChina - 华北节点，默认节点
@@ -275,7 +275,7 @@ AVOSCloud.setRegion(AVOSCloud.REGION.NorthChina);
 ### Observable 接口
 例如老的方式保存一个 AVObject 的代码如下(Callback 方式)：
 
-```
+``` java
 final AVObject todo = new AVObject("Todo");
 todo.put("title", "工程师周会");
 todo.put("content", "每周工程师会议，周一下午2点");
@@ -295,7 +295,7 @@ todo.saveInBackground(new SaveCallback() {
 
 而新版本 SDK 里 `AVObject#saveInBackground` 方法，返回的是一个 `Observable<? extends AVObject>` 实例，我们需要 subscribe 才能得到结果通知，新版本的实现方式如下：
 
-```
+``` java
 final AVObject todo = new AVObject("Todo");
 todo.put("title", "工程师周会");
 todo.put("content", "每周工程师会议，周一下午2点");
@@ -316,7 +316,7 @@ todo.saveInBackground().subscribe(new Observer<AVObject>() {
 ### ObserverBuilder 工具类
 这个改动比较大，考虑到尽量降低迁移成本，我们准备了一个工具类 **`cn.leancloud.convertor.ObserverBuilder`**，该类有一系列的 `buildSingleObserver` 方法，来帮我们由原来的 Callback 回调函数生成 `Observable` 实例，上面的例子按照这种方法可以变为：
 
-```
+``` java
 final AVObject todo = new AVObject("Todo");
 todo.put("title", "工程师周会");
 todo.put("content", "每周工程师会议，周一下午2点");
