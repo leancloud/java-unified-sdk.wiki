@@ -45,8 +45,8 @@ Java SDK 一共包含如下几个模块：
 获取 SDK 有多种方式，较为推荐的方式是通过包依赖管理工具下载最新版本。
 
 ### 包依赖管理工具安装
-- 纯 Java 环境下运行的库（`storage-core`, `realtime-core`, `engine-core`）已经发布到 [maven central repo](https://search.maven.org/search?q=cn.leancloud)，当前最新版本为 `5.0.0`。
-- Android 平台使用的库（`storage-android`, `realtime-android`, `mixpush-android`, `leancloud-fcm`）也已经发布到 [maven central repo](https://search.maven.org/search?q=cn.leancloud)，当前最新版本为 `5.0.0`。
+- 纯 Java 环境下运行的库（`storage-core`, `realtime-core`, `engine-core`）已经发布到 [maven central repo](https://search.maven.org/search?q=cn.leancloud)。
+- Android 平台使用的库（`storage-android`, `realtime-android`, `mixpush-android`, `leancloud-fcm`）也已经发布到 [maven central repo](https://search.maven.org/search?q=cn.leancloud)。
 
 开发者可以从线上直接获取。
 
@@ -58,28 +58,28 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>storage-core</artifactId>
-    <version>5.0.3</version>
+    <version>{currentVersion}</version>
 </dependency>
 ```
 
 and for Ivy:
 ```
-<dependency org="cn.leancloud" name="storage-core" rev="5.0.3" />
+<dependency org="cn.leancloud" name="storage-core" rev="{currentVersion}" />
 ```
 
 and for SBT:
 ```
-libraryDependencies += "cn.leancloud" %% "storage-core" % "5.0.3"
+libraryDependencies += "cn.leancloud" %% "storage-core" % "{currentVersion}"
 ```
 
 and for Gradle:
 ```
-implementation('cn.leancloud:storage-android:5.0.2')
+implementation('cn.leancloud:storage-android:{currentVersion}')
 implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
 implementation 'com.alibaba:fastjson:1.1.70.android'
 ```
 
-> 请注意：storage-android 的版本号为 5.0.2
+> 请注意：`{currentVersion}` 指当前最新版本，可以从[maven central repository](https://search.maven.org/search?q=cn.leancloud)查询获得。
 
 #### 使用即时通讯 / 推送服务
 Example for Maven：
@@ -88,23 +88,23 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>realtime-core</artifactId>
-    <version>5.0.3</version>
+    <version>{currentVersion}</version>
 </dependency>
 ```
 
 and for Ivy:
 ```
-<dependency org="cn.leancloud" name="realtime-core" rev="5.0.3" />
+<dependency org="cn.leancloud" name="realtime-core" rev="{currentVersion}" />
 ```
 
 and for SBT:
 ```
-libraryDependencies += "cn.leancloud" %% "realtime-core" % "5.0.3"
+libraryDependencies += "cn.leancloud" %% "realtime-core" % "{currentVersion}"
 ```
 
 and for Gradle:
 ```
-    implementation('cn.leancloud:realtime-android:5.0.2') {
+    implementation('cn.leancloud:realtime-android:{currentVersion}') {
         exclude group: 'com.alibaba', module: 'fastjson'
         exclude group: 'org.ligboy.retrofit2', module: 'converter-fastjson'
     }
@@ -112,14 +112,18 @@ and for Gradle:
     implementation 'com.alibaba:fastjson:1.1.70.android'
 ```
 
+> 请注意：`{currentVersion}` 指当前最新版本，可以从[maven central repository](https://search.maven.org/search?q=cn.leancloud)查询获得。
+
 #### 使用混合推送服务
 
 Example for Gradle：
 ```
-implementation('cn.leancloud:mixpush-android:5.0.2')
+implementation('cn.leancloud:mixpush-android:{currentVersion}')
 implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
 implementation 'com.alibaba:fastjson:1.1.70.android'
 ```
+
+> 请注意：`{currentVersion}` 指当前最新版本，可以从[maven central repository](https://search.maven.org/search?q=cn.leancloud)查询获得。
 
 #### 云引擎项目
 Example for Maven：
@@ -128,10 +132,11 @@ Example for Maven：
 <dependency>
     <groupId>cn.leancoud</groupId>
     <artifactId>engine-core</artifactId>
-    <version>5.0.3</version>
+    <version>{currentVersion}</version>
 </dependency>
 ```
 
+> 请注意：`{currentVersion}` 指当前最新版本，可以从[maven central repository](https://search.maven.org/search?q=cn.leancloud)查询获得。
 
 ### 手动安装
 
