@@ -56,7 +56,7 @@ Example for Maven：
 
 ```
 <dependency>
-    <groupId>cn.leancoud</groupId>
+    <groupId>cn.leancloud</groupId>
     <artifactId>storage-core</artifactId>
     <version>{currentVersion}</version>
 </dependency>
@@ -86,7 +86,7 @@ Example for Maven：
 
 ```
 <dependency>
-    <groupId>cn.leancoud</groupId>
+    <groupId>cn.leancloud</groupId>
     <artifactId>realtime-core</artifactId>
     <version>{currentVersion}</version>
 </dependency>
@@ -130,7 +130,7 @@ Example for Maven：
 
 ```
 <dependency>
-    <groupId>cn.leancoud</groupId>
+    <groupId>cn.leancloud</groupId>
     <artifactId>engine-core</artifactId>
     <version>{currentVersion}</version>
 </dependency>
