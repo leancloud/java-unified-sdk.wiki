@@ -24,9 +24,13 @@ SDK 中所有 API 接口与 LeanCloud 云端交互严格遵循 LeanCloud REST AP
 ```
 - 对于 Android 开发者来说，只需要依赖
 ```
-    implementation "cn.leancloud:storage-android:{currentVersion}"
+    implementation "cn.leancloud:storage-android:{currentVersion}" {
+        exclude group: 'com.alibaba', module: 'fastjson'
+        exclude group: 'org.ligboy.retrofit2', module: 'converter-fastjson'
+    }
     implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
     implementation 'com.alibaba:fastjson:1.1.70.android'
+    implementation "org.ligboy.retrofit2:converter-fastjson-android:2.1.0"
 ```
 > `{currentVersion}` 指当前最新版本，可以从[maven central repository](https://search.maven.org/search?q=cn.leancloud)查询获得。
 > `storage-android` 会自动依赖至 `storage-core`
