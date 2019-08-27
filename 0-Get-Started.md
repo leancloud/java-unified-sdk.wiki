@@ -194,7 +194,7 @@ public void contextInitialized(ServletContextEvent arg0) {
   // 初始化AVOSCloud，请保证在整个项目中间只初始化一次
   LeanEngine.initialize(”{your_appId}“, ”{your_appKey}“, ”{your_appMasterKey}“);
   // 在请求签名中使用masterKey以激活云代码的最高权限
-  JavaRequestSignImplementation.instance().setUseMasterKey(true);
+  RequestSignImplementation.setMasterKey(”{your_appMasterKey}“);
   // 向云引擎注册云函数
   LeanEngine.register(Cloud.class);
 }
