@@ -24,8 +24,8 @@ LeanCloud Java SDK 主要包含以下几个 library，其层次结构以及平�
 ### Android 特有的包
 - storage-android：是 storage-core 在 Android 平台的定制化实现，接口与 storage-core 完全相同。
 - realtime-android：是 realtime-core 在 Android 平台的定制化实现，并且增加 Android 推送相关接口。
-- mixpush-android：是 LeanCloud 混合推送的 library，支持华为、小米、魅族的官方推送。
-- leancloud-fcm：是 Firebase Cloud Messaging 的封装 library，供美国节点的 app 使用推送服务。
+- mixpush-android：是 LeanCloud 混合推送的 library，支持华为、小米、魅族、OPPO、VIVO 的官方推送。
+- leancloud-fcm：是 Firebase Cloud Messaging 的封装 library，供国际版 app 使用推送服务。
 
 
 ### 模块依赖关系
