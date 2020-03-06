@@ -7,8 +7,8 @@ LeanCloud Java SDK 主要包含以下几个 library，其层次结构以及平�
   - 内建账户系统（AVUser）
   - 查询（AVQuery）
   - 文件存储（AVFile）
-  - 社交关系（AVFriendship，当前版本暂不提供）
-  - 朋友圈（AVStatus，当前版本暂不提供）
+  - 社交关系（用户 follow 关系）
+  - 朋友圈（AVStatus）
   - 短信（AVSMS）
   - 等等
 - realtime-core：部分依赖 storage-core library，实现了 LiveQuery 以及即时通讯功能，如：
