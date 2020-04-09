@@ -24,7 +24,7 @@ SDK 中所有 API 接口与 LeanCloud 云端交互严格遵循 LeanCloud REST AP
 ```
 - 对于 Android 开发者来说，只需要依赖
 ```
-    implementation ("cn.leancloud:storage-android:{currentVersion}")
+    implementation "cn.leancloud:storage-android:{currentVersion}"
     implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
 ```
 > `{currentVersion}` 指当前最新版本，可以从[maven central repository](https://search.maven.org/search?q=cn.leancloud)查询获得。
