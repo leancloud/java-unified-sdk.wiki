@@ -74,13 +74,8 @@ libraryDependencies += "cn.leancloud" %% "storage-core" % "{currentVersion}"
 
 and for Gradle:
 ```
-implementation('cn.leancloud:storage-android:{currentVersion}') {
-    exclude group: 'com.alibaba', module: 'fastjson'
-    exclude group: 'org.ligboy.retrofit2', module: 'converter-fastjson'
-}
+implementation 'cn.leancloud:storage-android:{currentVersion}'
 implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
-implementation 'com.alibaba:fastjson:1.1.70.android'
-implementation "org.ligboy.retrofit2:converter-fastjson-android:2.1.0"
 ```
 
 > 请注意：`{currentVersion}` 指当前最新版本，可以从[maven central repository](https://search.maven.org/search?q=cn.leancloud)查询获得。
@@ -108,13 +103,8 @@ libraryDependencies += "cn.leancloud" %% "realtime-core" % "{currentVersion}"
 
 and for Gradle:
 ```
-    implementation('cn.leancloud:realtime-android:{currentVersion}') {
-        exclude group: 'com.alibaba', module: 'fastjson'
-        exclude group: 'org.ligboy.retrofit2', module: 'converter-fastjson'
-    }
+    implementation 'cn.leancloud:realtime-android:{currentVersion}'
     implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
-    implementation 'com.alibaba:fastjson:1.1.70.android'
-    implementation "org.ligboy.retrofit2:converter-fastjson-android:2.1.0"
 ```
 
 > 请注意：`{currentVersion}` 指当前最新版本，可以从[maven central repository](https://search.maven.org/search?q=cn.leancloud)查询获得。
@@ -123,13 +113,8 @@ and for Gradle:
 
 Example for Gradle：
 ```
-implementation('cn.leancloud:mixpush-android:{currentVersion}') {
-    exclude group: 'com.alibaba', module: 'fastjson'
-    exclude group: 'org.ligboy.retrofit2', module: 'converter-fastjson'
-}
+implementation 'cn.leancloud:mixpush-android:{currentVersion}'
 implementation 'io.reactivex.rxjava2:rxandroid:2.1.0'
-implementation 'com.alibaba:fastjson:1.1.70.android'
-implementation "org.ligboy.retrofit2:converter-fastjson-android:2.1.0"
 ```
 
 > 请注意：`{currentVersion}` 指当前最新版本，可以从[maven central repository](https://search.maven.org/search?q=cn.leancloud)查询获得。
